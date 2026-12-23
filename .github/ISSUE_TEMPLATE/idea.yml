@@ -1,0 +1,16 @@
+name: An idea
+description: Something you'd like to make that the editor can't do yet
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to make?
+      description: Describe the mod or the moment in the game. If another mod does something similar, name it.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it today?
+      description: Leave this empty if you can't.

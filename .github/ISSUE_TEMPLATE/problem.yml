@@ -1,0 +1,36 @@
+name: Something went wrong
+description: Setup, the editor, a test play or a finished mod didn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? Pictures help.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options: [Setting up or starting, In the editor, While playing from the editor, In a finished mod, On the website]
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      placeholder: Windows 11, macOS 26, Ubuntu 24.04…
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Game, SMAPI and Content Patcher versions
+      description: Choose your mod's name at the top left, then Game and mods. If the editor won't start, leave this empty.
+  - type: textarea
+    id: log
+    attributes:
+      label: Error message or log
+      description: Read it before you post it. It can contain your computer's user name.
+      render: text
