@@ -154,7 +154,7 @@ function Canvas({ doc, asset, sel, onSelect, onExit, onBrush, refresh }: { doc: 
       const moving = st.drag?.marker && st.drag.marker.kind === m.kind && st.drag.marker.i === m.i && st.drag.marker.person === m.person && st.hover, mx = moving ? st.hover!.x : m.x, my = moving ? st.hover!.y : m.y;
       if (m.kind === 'person' || m.kind === 'placed') {
         const ic = m.put ? thingIcon(m.put) : icon('Data/Characters', m.person!), img = ic && getImage(ic.texture);
-        if (img && ic) { g.imageSmoothingEnabled = false; const k = size / T; g.drawImage(img, 0, 0, ic.w, ic.h, X(mx) + (size - ic.w * k) / 2, Y(my + 1) - ic.h * k, ic.w * k, ic.h * k); }
+        if (img && ic) { g.imageSmoothingEnabled = false; const k = size / T; g.drawImage(img, ic.x, ic.y, ic.w, ic.h, X(mx) + (size - ic.w * k) / 2, Y(my + 1) - ic.h * k, ic.w * k, ic.h * k); }
         if (size >= 20) tag(g, m.text, X(mx) + size / 2, Y(my + 1) + 3, m.kind === 'person' ? '#2f5d3a' : m.put!.kind === 'monster' ? '#7a2f2a' : '#6a4a1c');
       } else { g.fillStyle = 'rgba(76,141,214,.55)'; g.fillRect(X(mx), Y(my), size, size); g.strokeStyle = '#9ccbff'; g.lineWidth = 1.5; g.strokeRect(X(mx) + 1, Y(my) + 1, size - 2, size - 2); if (st.hover && Math.abs(st.hover.x - mx) < 2 && Math.abs(st.hover.y - my) < 2) tag(g, `To ${m.text}`, X(mx) + size / 2, Y(my + 1) + 3, '#28527f'); }
     }

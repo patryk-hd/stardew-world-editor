@@ -48,6 +48,11 @@ test('text in a blueprint can never become code', () => {
   const nasty = '"); System.IO.File.Delete("x"); //\u0001\u0002', s = newStep(ACTIONS.find(a => a.kind === 'message')!, 's'); s.args.text = nasty; const ask = newStep(ACTIONS.find(a => a.kind === 'ask')!, 'q'); ask.args.text = nasty;
   const c = toCSharp(project({ blueprints: [bp({ name: 'x\n} evil', steps: [s, ask] })] })); assert.ok(!c.includes('Delete("x")')); assert.ok(!/^\} evil/m.test(c)); assert.ok(!/[\u0001\u0002]/.test(c));
 });
+test('cards that can open a box wait until the screen has cleared', () => {
+  for (const [kind, call] of [['message', 'ShowMessage('], ['says', 'Speak('], ['ask', 'Ask('], ['give', 'GiveItem('], ['shop', 'OpenShop(']]) {
+    const c = toCSharp(project({ blueprints: [bp({ steps: [newStep(ACTIONS.find(a => a.kind === kind)!, 's')] })] })), i = c.indexOf('yield return Arrived;'); assert.ok(i > 0 && i < c.indexOf(call), kind);
+  }
+});
 test('blueprints that are off are left out, and unfinished ones are explained', () => {
   assert.ok(!toCSharp(project({ blueprints: [bp({ on: false, name: 'Hidden' })] })).includes('Hidden'));
   assert.match(problems(bp({ steps: [] }))[0], /Nothing happens/); assert.match(problems(bp({ steps: [newStep(ACTIONS.find(a => a.kind === 'letter')!, 's')] }))[0], /needs: letter/); assert.equal(problems(bp({ only: [newStep(CHECKS[0], 'c')] })).length, 0);

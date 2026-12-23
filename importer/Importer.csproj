@@ -5,6 +5,9 @@
     <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <!-- Runs on a newer .NET when version 6 isn't installed. -->
+    <RollForward>Major</RollForward>
+    <UseAppHost>false</UseAppHost>
     <!-- Folder that holds the game's DLLs. The Node wrapper passes this in. -->
     <GameDlls Condition="'$(GameDlls)' == ''">$(HOME)/Library/Application Support/Steam/steamapps/common/Stardew Valley/Contents/MacOS</GameDlls>
   </PropertyGroup>

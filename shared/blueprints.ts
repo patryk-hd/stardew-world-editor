@@ -49,15 +49,17 @@ export const CHECKS: Card[] = [
   { kind: 'noflag', name: "Something wasn't remembered", group: 'Check', args: [arg('flag', 'Name', 'text', 'gate open')], code: (a, o) => `!Remembers(${o.s(a.flag)})` },
   { kind: 'query', name: "One of the game's own checks", group: 'Check', args: [arg('query', 'Game state query', 'text', 'PLAYER_FARMING_LEVEL Current 5')], code: (a, o) => `GameCheck(${o.s(a.query)})` },
 ];
+/** A box opened while the screen is still black stops it from clearing, so cards that can open one wait for that first. */
+const CLEAR = 'if (!Arrived()) yield return Arrived;\n';
 /** `code` gives whole statements. A `yield return` waits before the next card runs. */
 export const ACTIONS: Card[] = [
-  { kind: 'message', name: 'Show a message', group: 'Talk', args: [arg('text', 'Message', 'long', 'You feel a warm breeze.')], code: (a, o) => `ShowMessage(${o.t(a.text)});\nyield return BoxClosed;` },
+  { kind: 'message', name: 'Show a message', group: 'Talk', args: [arg('text', 'Message', 'long', 'You feel a warm breeze.')], code: (a, o) => `${CLEAR}ShowMessage(${o.t(a.text)});\nyield return BoxClosed;` },
   { kind: 'notice', name: 'Show a small notice', group: 'Talk', args: [arg('text', 'Notice', 'text', 'Something stirs nearby…')], code: (a, o) => `ShowNotice(${o.t(a.text)});` },
-  { kind: 'says', name: 'Someone speaks', group: 'Talk', args: [arg('person', 'Person', 'person', 'Abigail'), arg('text', 'What they say', 'long', 'Did you hear that?$u')], code: (a, o) => `Speak(${o.s(a.person)}, ${o.t(a.text)});\nyield return BoxClosed;` },
-  { kind: 'ask', name: 'Ask the player', group: 'Talk', branch: ['yes', 'no'], args: [arg('text', 'Question', 'long', 'Drink from the spring?'), arg('yes', 'First answer', 'text', 'Yes'), arg('no', 'Second answer', 'text', 'No')], code: (a, o) => `var ${ANSWER} = Ask(${o.t(a.text)}, ${o.t(a.yes)}, ${o.t(a.no)});\nyield return () => ${ANSWER}.Ready;` },
+  { kind: 'says', name: 'Someone speaks', group: 'Talk', args: [arg('person', 'Person', 'person', 'Abigail'), arg('text', 'What they say', 'long', 'Did you hear that?$u')], code: (a, o) => `${CLEAR}Speak(${o.s(a.person)}, ${o.t(a.text)});\nyield return BoxClosed;` },
+  { kind: 'ask', name: 'Ask the player', group: 'Talk', branch: ['yes', 'no'], args: [arg('text', 'Question', 'long', 'Drink from the spring?'), arg('yes', 'First answer', 'text', 'Yes'), arg('no', 'Second answer', 'text', 'No')], code: (a, o) => `${CLEAR}var ${ANSWER} = Ask(${o.t(a.text)}, ${o.t(a.yes)}, ${o.t(a.no)});\nyield return () => ${ANSWER}.Ready;` },
   { kind: 'if', name: 'Check something', group: 'Order', branch: ['If so', 'If not'], args: [], code: () => '' },
   { kind: 'wait', name: 'Wait', group: 'Order', args: [arg('seconds', 'Seconds', 'number', 1)], code: (a, o) => `yield return Seconds(${o.n(a.seconds)});` },
-  { kind: 'give', name: 'Give an item', group: 'Player', args: [arg('item', 'Item', 'item', '(O)24'), arg('count', 'How many', 'number', 1)], code: (a, o) => `GiveItem(${o.s(a.item)}, ${o.n(a.count)});` },
+  { kind: 'give', name: 'Give an item', group: 'Player', args: [arg('item', 'Item', 'item', '(O)24'), arg('count', 'How many', 'number', 1)], code: (a, o) => `${CLEAR}GiveItem(${o.s(a.item)}, ${o.n(a.count)});` },
   { kind: 'take', name: 'Take an item', group: 'Player', args: [arg('item', 'Item', 'item', '(O)24'), arg('count', 'How many', 'number', 1)], code: (a, o) => `TakeItem(${o.s(a.item)}, ${o.n(a.count)});` },
   { kind: 'gold', name: 'Give or take gold', group: 'Player', args: [arg('gold', 'Gold, or a minus number to take it', 'number', 100)], code: (a, o) => `ChangeMoney(${o.n(a.gold)});` },
   { kind: 'heal', name: 'Change health and energy', group: 'Player', args: [arg('health', 'Health', 'number', 50), arg('energy', 'Energy', 'number', 50)], code: (a, o) => `Heal(${o.n(a.health)}, ${o.n(a.energy)});` },
@@ -70,7 +72,7 @@ export const ACTIONS: Card[] = [
   { kind: 'endquest', name: 'Finish a quest', group: 'Quests', args: [arg('quest', 'Quest', 'quest', '')], code: (a, o) => `EndQuest(${o.s(a.quest)});` },
   { kind: 'learn', name: 'Teach a recipe', group: 'Player', args: [arg('recipe', 'Recipe', 'recipe', '')], code: (a, o) => `LearnRecipe(${o.s(a.recipe)});` },
   { kind: 'xp', name: 'Give skill experience', group: 'Player', args: [arg('skill', 'Skill', 'skill', 'Farming'), arg('points', 'Points', 'number', 50)], code: (a, o) => `GiveExperience(${o.s(a.skill)}, ${o.n(a.points)});` },
-  { kind: 'shop', name: 'Open a shop', group: 'People', args: [arg('shop', 'Shop', 'shop', 'SeedShop')], code: (a, o) => `OpenShop(${o.s(a.shop)});\nyield return BoxClosed;` },
+  { kind: 'shop', name: 'Open a shop', group: 'People', args: [arg('shop', 'Shop', 'shop', 'SeedShop')], code: (a, o) => `${CLEAR}OpenShop(${o.s(a.shop)});\nyield return BoxClosed;` },
   { kind: 'music', name: 'Change the music here', group: 'World', args: [arg('music', 'Music', 'music', 'playful')], code: (a, o) => `ChangeMusic(${o.s(a.music)});` },
   { kind: 'spawn', name: 'Bring in enemies', group: 'World', args: [arg('monster', 'Enemy', 'monster', 'Green Slime'), arg('count', 'How many', 'number', 1), ...spot], code: (a, o) => `SpawnEnemies(${o.s(a.monster)}, ${o.n(a.count)}, ${o.s(a.place)}, ${o.n(a.x)}, ${o.n(a.y)});` },
   { kind: 'drop', name: 'Drop an item on the ground', group: 'World', args: [arg('item', 'Item', 'item', '(O)24'), ...spot], code: (a, o) => `DropItem(${o.s(a.item)}, ${o.s(a.place)}, ${o.n(a.x)}, ${o.n(a.y)});` },
