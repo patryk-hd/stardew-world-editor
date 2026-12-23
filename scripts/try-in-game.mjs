@@ -7,6 +7,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { findGame } from './import.mjs';
 
+// Windows ignores the settings folder this script asks for, so the test farm would end up among the player's own saves
+if (process.platform === 'win32') { console.error('This check runs on macOS and Linux only. On Windows, use Play in the editor, which keeps your saves separate.'); process.exit(1); }
 const root = path.join(import.meta.dirname, '..'), project = process.argv[2];
 if (!project) { console.error('Say which project to try, for example: npm run test:game -- my-mod'); process.exit(1); }
 const exported = path.join(root, 'projects', project, 'export'), packs = fs.readdirSync(exported).filter(f => /^\[(CP|SMAPI)\]/.test(f));

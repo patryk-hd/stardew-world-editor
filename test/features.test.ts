@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -66,5 +66,5 @@ test("all of the game's own cutscenes can be opened and saved unchanged", { skip
   assert.ok(n > 150);
 });
 test('the shared zip opens with ordinary tools', () => {
-  const dir = mkdtempSync(path.join(os.tmpdir(), 'zip-')); try { writeFileSync(path.join(dir, 'a.zip'), zip({ 'My Mod/[CP] My Mod/é.json': '{"a":1}', 'My Mod/b.bin': new Uint8Array([0, 255, 1]) })); execFileSync('unzip', ['-q', 'a.zip', '-d', 'out'], { cwd: dir }); assert.deepEqual([...readFileSync(path.join(dir, 'out/My Mod/b.bin'))], [0, 255, 1]); assert.equal(readdirSync(path.join(dir, 'out/My Mod/[CP] My Mod')).length, 1); } finally { rmSync(dir, { recursive: true }); }
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'zip-')); try { writeFileSync(path.join(dir, 'a.zip'), zip({ 'My Mod/[CP] My Mod/é.json': '{"a":1}', 'My Mod/b.bin': new Uint8Array([0, 255, 1]) })); if (process.platform === 'win32') { mkdirSync(path.join(dir, 'out')); execFileSync(path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe'), ['-xf', 'a.zip', '-C', 'out'], { cwd: dir }); } else execFileSync('unzip', ['-q', 'a.zip', '-d', 'out'], { cwd: dir }); assert.deepEqual([...readFileSync(path.join(dir, 'out/My Mod/b.bin'))], [0, 255, 1]); assert.equal(readdirSync(path.join(dir, 'out/My Mod/[CP] My Mod')).length, 1); } finally { rmSync(dir, { recursive: true }); }
 });

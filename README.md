@@ -102,7 +102,7 @@ npm run typecheck
 npm run test:game -- my-mod
 ```
 
-The last one loads an exported mod in the real game, prints what the game sees and quits. It uses a temporary mods folder and temporary settings, so your saves and mods are left alone. Run one at a time: a second copy of the game loads too slowly to finish.
+The last one loads an exported mod in the real game, prints what the game sees and quits. It uses a temporary mods folder and temporary settings, so your saves and mods are left alone. Run one at a time: a second copy of the game loads too slowly to finish. It runs on macOS and Linux only; on Windows, use **Play** in the editor.
 
 To play through a mod by script, set `SMOKE_PLAY` to a JSON list of steps, for example `[{"Do":"warp","Place":"Town","X":30,"Y":60},{"Do":"shot","Name":"town"},{"Do":"state","Name":"in town"}]`. Pictures are saved in the temporary folder it prints. The steps are in `test/smoke-mod/ModEntry.cs`.
 
