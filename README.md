@@ -8,7 +8,8 @@
   <a href="#what-you-can-make">Features</a> ·
   <a href="#your-first-mod">Your first mod</a> ·
   <a href="#versions">Compatibility</a> ·
-  <a href="#contribute">Contribute</a>
+  <a href="#contribute">Contribute</a> ·
+  <a href="https://ko-fi.com/patrykhd">Support ♥</a>
 </p>
 
 > [!TIP]
