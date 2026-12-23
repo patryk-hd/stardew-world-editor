@@ -4,7 +4,7 @@ Thank you for helping. A clear bug report is as useful as code.
 
 ## Report a problem or suggest something
 
-Open an [issue](https://github.com/patryk-hd/stardew-world-editor/issues/new/choose). For a problem, say what you did, what happened, and which game, SMAPI and Content Patcher versions you have. They are listed under your mod's name, in **Game and mods**.
+Open an [issue](https://github.com/phjoker/stardew-world-editor/issues/new/choose). For a problem, say what you did, what happened, and which game, SMAPI and Content Patcher versions you have. They are listed under your mod's name, in **Game and mods**.
 
 Read a log before you post it. It can contain your computer's user name.
 

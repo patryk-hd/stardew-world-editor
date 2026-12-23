@@ -1,15 +1,15 @@
-[![Stardew World Editor — a cottage in the valley](docs/brand/banner.png)](https://patryk-hd.github.io/stardew-world-editor/)
+[![Stardew World Editor — a cottage in the valley](docs/brand/banner.png)](https://phjoker.github.io/stardew-world-editor/)
 
 <h1 align="center">Stardew World Editor</h1>
 <p align="center">A free, open-source editor for making Stardew Valley mods without code.<br>Paint a new place, write its stories and walk through it in the game.</p>
 <p align="center">
-  <a href="https://patryk-hd.github.io/stardew-world-editor/"><strong>Explore the workshop ↗</strong></a> ·
+  <a href="https://phjoker.github.io/stardew-world-editor/"><strong>Explore the workshop ↗</strong></a> ·
   <a href="#start">Get started</a> ·
   <a href="#what-you-can-make">Features</a> ·
   <a href="#your-first-mod">Your first mod</a> ·
   <a href="#versions">Compatibility</a> ·
   <a href="#contribute">Contribute</a> ·
-  <a href="https://ko-fi.com/patrykhd">Support ♥</a>
+  <a href="https://ko-fi.com/phjoker">Support ♥</a>
 </p>
 
 > [!TIP]
@@ -30,7 +30,7 @@ Press **Play** and the game opens on a throwaway farm with your mod in it. Keep 
 | **Direct a scene**<br>![The cutscene plays in the editor: Leah speaks, and an answer is chosen](docs/img/clips/scene.gif) | <br>![The same cutscene in the game: Leah greets the farmer and asks what they brought](docs/img/clips/picnic.gif) |
 | **Invent something new**<br>![Cards are added to a blueprint: after 6 pm, ask a question, then give a diamond](docs/img/clips/blueprint.gif) | <br>![At night the farmer steps up to the pond, makes a wish and receives a diamond](docs/img/clips/wish.gif) |
 
-[See the clips in full quality ↗](https://patryk-hd.github.io/stardew-world-editor/#make)
+[See the clips in full quality ↗](https://phjoker.github.io/stardew-world-editor/#make)
 
 ## What you can make
 
@@ -68,10 +68,10 @@ Game version 1.5 and older, phones and consoles aren't supported.
 ## Start
 
 1. **Install [Node.js](https://nodejs.org) and the [.NET SDK](https://dotnet.microsoft.com/download).** On the .NET page, pick the SDK, not the Runtime. The newest version is fine.
-2. **Get the editor.** [Download the ZIP](https://github.com/patryk-hd/stardew-world-editor/archive/refs/heads/main.zip) and unzip it, or clone it with Git:
+2. **Get the editor.** [Download the ZIP](https://github.com/phjoker/stardew-world-editor/archive/refs/heads/main.zip) and unzip it, or clone it with Git:
 
    ```bash
-   git clone https://github.com/patryk-hd/stardew-world-editor
+   git clone https://github.com/phjoker/stardew-world-editor
    cd stardew-world-editor
    ```
 
@@ -119,7 +119,7 @@ A small one to try, from an empty clearing to a zip:
 4. Press **Play** to try it on a temporary farm. Change something and choose **Send my changes** while the game runs. Blueprints and enemies need the game stopped and played again.
 5. Choose **Make mod** to get the zip.
 
-The [website](https://patryk-hd.github.io/stardew-world-editor/#ideas) has pictures for each step.
+The [website](https://phjoker.github.io/stardew-world-editor/#ideas) has pictures for each step.
 
 ### Every tool
 
@@ -174,13 +174,13 @@ npm test
 npm run typecheck
 ```
 
-Found a problem? Open an [issue](https://github.com/patryk-hd/stardew-world-editor/issues) with what you did, what happened, and your game and SMAPI versions. Check a log before you post it: it can contain your computer's user name.
+Found a problem? Open an [issue](https://github.com/phjoker/stardew-world-editor/issues) with what you did, what happened, and your game and SMAPI versions. Check a log before you post it: it can contain your computer's user name.
 
 ## Support
 
-The editor is free, with no ads and no tracking. If you enjoy it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/patrykhd). Saying what went wrong in an [issue](https://github.com/patryk-hd/stardew-world-editor/issues) helps just as much.
+The editor is free, with no ads and no tracking. If you enjoy it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/phjoker). Saying what went wrong in an [issue](https://github.com/phjoker/stardew-world-editor/issues) helps just as much.
 
-<a href="https://ko-fi.com/patrykhd"><img alt="Buy me a coffee on Ko-fi" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-276044?style=for-the-badge&logo=kofi&logoColor=fff8df"></a>
+<a href="https://ko-fi.com/phjoker"><img alt="Buy me a coffee on Ko-fi" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-276044?style=for-the-badge&logo=kofi&logoColor=fff8df"></a>
 
 ## Thanks and rights
 

@@ -12,7 +12,7 @@ import { SUPPORTED, findGame, gameVersion } from './game.ts';
 /** Goes in every mod with code in it, because the editor's own Engine.cs is compiled into that mod. */
 export const NOTICE = 'Stardew World Editor licence.txt';
 export const notice = () => `This mod was made with Stardew World Editor and includes a small part of it, the code that runs blueprints, enemies and placed items.
-https://github.com/patryk-hd/stardew-world-editor
+https://github.com/phjoker/stardew-world-editor
 
 The licence below covers that part only. It does not cover the rest of this mod, which belongs to its author.
 Please keep this file with the mod when you share it.

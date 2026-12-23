@@ -1,5 +1,5 @@
 // The small runtime that Stardew World Editor puts inside a mod with blueprints, placed items or enemies.
-// Copyright (c) 2026 patryk-hd. MIT licence: https://github.com/patryk-hd/stardew-world-editor/blob/main/LICENSE
+// Copyright (c) 2026 phjoker. MIT licence: https://github.com/phjoker/stardew-world-editor/blob/main/LICENSE
 using System;
 using System.Collections.Generic;
 using System.IO;
