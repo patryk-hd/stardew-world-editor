@@ -7,7 +7,7 @@ import type { Project } from '../shared/model.ts';
 import { MOD } from '../shared/model.ts';
 import { needsCode } from '../shared/blueprints.ts';
 import { appHandler } from './app.ts';
-import { buildCode, codeId, sources } from './build.ts';
+import { NOTICE, buildCode, codeId, sources } from './build.ts';
 import { modFolders, play, readModdedGame, refresh, runState, status, stop, type PlayOptions } from './game.ts';
 import { Conflict, backup, binProject, cache, checkMap, checkPng, checkProject, checkRev, duplicate, exportSource, importProject, libFile, libOf, listBackups, listProjects, loadProject, mapFile, newProject, openProject, parse, projectDir, projectFiles, removeMod, restore, saveProject, sheetLibrary, stampOf, textureFile, write, writeMod, type Lib } from './store.ts';
 import { unzip, zip } from './zip.ts';
@@ -54,7 +54,7 @@ async function make(p: Project, target?: string) {
   // with only blueprints in it, there is nothing for Content Patcher to do
   for (const m of mods) { const dir = path.join(target ?? out, m.name); if (!m.files) { removeMod(dir, m.uid); continue; } writeMod(dir, m.uid, m.files); for (const [f, body] of Object.entries(m.files)) packed[`${name}/${m.name}/${f}`] = body; }
   write(zipFile(p), zip(packed));
-  return { dir: target ?? out, mods: mods.filter(m => m.files).map(m => m.name), files: Object.keys(packed), warnings: r.warnings, content: r.files['content.json'] as string, zip: path.basename(zipFile(p)), needs: ['SMAPI', ...(mods[0].files ? ['Content Patcher'] : []), ...r.needs], code: code ? sources(p, r.keyOf) : null };
+  return { dir: target ?? out, mods: mods.filter(m => m.files).map(m => m.name), files: Object.keys(packed), warnings: r.warnings, content: r.files['content.json'] as string, zip: path.basename(zipFile(p)), needs: ['SMAPI', ...(mods[0].files ? ['Content Patcher'] : []), ...r.needs], code: code ? sources(p, r.keyOf) : null, notice: code ? NOTICE : null };
 }
 const forPlay = (m: Awaited<ReturnType<typeof make>>) => ({ dir: m.dir, packs: m.mods, code: m.code ? m.code['Blueprints.cs'] + m.code['Enemies.cs'] : '' });
 

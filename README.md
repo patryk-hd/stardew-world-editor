@@ -4,6 +4,8 @@
 
 **[See the website](https://patryk-hd.github.io/stardew-world-editor/)** · [Start](#start) · [Make a mod](#make-a-mod) · [Versions](#versions) · [Good to know](#good-to-know)
 
+<a href="https://ko-fi.com/patrykhd"><img alt="Buy me a coffee on Ko-fi" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-c22f5f?style=for-the-badge&logo=kofi&logoColor=white"></a>
+
 ![Painting a path, a pond, raised ground and a fence. The edges join up by themselves.](docs/img/paint.gif)
 
 ## What you build is what you play
@@ -90,6 +92,7 @@ Work saves by itself in `projects/`. Earlier versions are under **Backups** in t
 - Trees, bushes and rocks are created when a place is first added to a save. On the game's original maps, new ones only appear in new saves.
 - Terrain joins up with terrain painted in this editor. It doesn't reshape cliffs and paths already drawn on the game's own maps.
 - Blueprints and placed enemies are compiled into a small SMAPI mod, which goes in the same zip as the Content Patcher pack. Players don't need the .NET SDK.
+- That SMAPI mod includes a small part of this editor, so Make mod adds the editor's licence to it as `Stardew World Editor licence.txt`. Leave the file in when you share the mod. The rest of the mod is yours.
 - Placed enemies come back each morning and are taken out before the game saves, so a save stays clean if the mod is removed.
 - A new item starts with a copy of the game's picture. Make mod lists the ones you haven't redrawn yet.
 - Pieces copied from the game's maps use the game's own tile art, which players already have. Don't upload the `.cache` folder anywhere.
@@ -109,6 +112,10 @@ To play through a mod by script, set `SMOKE_PLAY` to a JSON list of steps, for e
 ## Found a problem?
 
 Open an [issue](https://github.com/patryk-hd/stardew-world-editor/issues) with what you did, what happened, and your game and SMAPI versions. Check a log before you post it: it can contain your computer's user name.
+
+## Support
+
+The editor is free, with no ads and no tracking. If you enjoy it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/patrykhd). Saying what went wrong in an [issue](https://github.com/patryk-hd/stardew-world-editor/issues) helps just as much.
 
 ## Thanks and rights
 

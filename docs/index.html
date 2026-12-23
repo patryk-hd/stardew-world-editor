@@ -23,7 +23,7 @@ img,video{display:block;width:100%;height:auto;border-radius:10px;background:#1d
 .band{padding:clamp(44px,6vw,92px) max(5vw,16px)}.in{max-width:1240px;margin:auto;display:grid;gap:clamp(22px,3vw,40px)}
 .lead{font-size:clamp(18px,1.8vw,21px);color:var(--soft)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:9px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 22px;border-radius:9px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
 .btn.go{background:var(--berry);border-color:var(--berry);color:#fff}.btn:hover{filter:brightness(1.08)}
 :focus-visible{outline:3px solid var(--berry);outline-offset:3px}
 header{background:var(--sky);position:relative;overflow:hidden}
@@ -73,9 +73,9 @@ footer{background:#17301f;color:#dbe9cf;font-size:15px}footer .in{gap:12px}foote
   <div><pre><code>git clone https://github.com/patryk-hd/stardew-world-editor
 cd stardew-world-editor
 npm install
-npm start</code></pre><p>It runs on your own computer, with no account and no tracking.</p><div class="btns"><a class="btn go" href="https://github.com/patryk-hd/stardew-world-editor#readme">Read the guide</a></div></div></div></section>
+npm start</code></pre><p>It runs on your own computer, with no account and no tracking.</p><div class="btns"><a class="btn go" href="https://github.com/patryk-hd/stardew-world-editor#readme">Read the guide</a><a class="btn" href="https://ko-fi.com/patrykhd" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 10.5h1.5a3 3 0 0 1 0 6H17M8 3v3M12.5 3v3"/></svg>Buy me a coffee</a></div></div></div></section>
 </main>
-<footer class="band"><div class="in"><p>A fan project, not affiliated with or endorsed by ConcernedApe. Stardew Valley and the game art shown in the screenshots belong to ConcernedApe. You need your own copy of the game; none of its files are included.</p><p><a href="https://github.com/patryk-hd/stardew-world-editor">Source on GitHub</a>, free to use and change under the <a href="https://github.com/patryk-hd/stardew-world-editor/blob/main/LICENSE">MIT licence</a>. The licence does not cover the game or its art.</p></div></footer>
+<footer class="band"><div class="in"><p>A fan project, not affiliated with or endorsed by ConcernedApe. Stardew Valley and the game art shown in the screenshots belong to ConcernedApe. You need your own copy of the game; none of its files are included.</p><p><a href="https://github.com/patryk-hd/stardew-world-editor">Source on GitHub</a>, free to use and change under the <a href="https://github.com/patryk-hd/stardew-world-editor/blob/main/LICENSE">MIT licence</a>. The licence does not cover the game or its art.</p><p><a href="https://ko-fi.com/patrykhd" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a></p></div></footer>
 <script>
 { // The painting toy. Every pixel here is drawn by this script.
 const c=document.getElementById('field'),g=c.getContext('2d'),T=16;let W,H,cols,rows,land,fence,tool=1,down=false,last,off;

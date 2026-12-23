@@ -9,6 +9,15 @@ import { MOD } from '../shared/model.ts';
 import { root, write } from './store.ts';
 import { SUPPORTED, findGame, gameVersion } from './game.ts';
 
+/** Goes in every mod with code in it, because the editor's own Engine.cs is compiled into that mod. */
+export const NOTICE = 'Stardew World Editor licence.txt';
+export const notice = () => `This mod was made with Stardew World Editor and includes a small part of it, the code that runs blueprints, enemies and placed items.
+https://github.com/patryk-hd/stardew-world-editor
+
+The licence below covers that part only. It does not cover the rest of this mod, which belongs to its author.
+Please keep this file with the mod when you share it.
+
+${readFileSync(path.join(root, 'LICENSE'), 'utf8')}`;
 export const codeId = (p: Project) => `${p.uniqueId}.Code`;
 /** C# source files, readable on their own and safe to take over by hand. */
 export function sources(p: Project, keyOf?: Map<string, string>): Record<string, string> {
@@ -44,6 +53,7 @@ export async function buildCode(p: Project, keyOf?: Map<string, string>): Promis
   return {
     'manifest.json': JSON.stringify({ Name: `${p.name} (code)`, Author: p.author, Version: p.version, Description: `Runs the blueprints, enemies and placed items in ${p.name}.`, UniqueID: codeId(p), EntryDll: path.basename(dll), MinimumApiVersion: SUPPORTED.smapi, MinimumGameVersion: SUPPORTED.min, UpdateKeys: p.nexus ? [`Nexus:${p.nexus}`] : [] }, null, 2) + '\n',
     [path.basename(dll)]: readFileSync(dll),
+    [NOTICE]: notice(),
     'placed.json': JSON.stringify((p.placed ?? []).map(t => ({ ...t, location: t.location.replaceAll(MOD, p.uniqueId), ref: t.ref.replaceAll(MOD, p.uniqueId) })), null, 1) + '\n',
   };
 }

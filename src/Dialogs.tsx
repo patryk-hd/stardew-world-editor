@@ -109,7 +109,7 @@ export function Translate({ close }: Close) {
     <footer><button className="primary" onClick={close}>Done</button></footer></Dialog>;
 }
 
-interface Result { dir: string; mods: string[]; files: string[]; warnings: string[]; content: string; zip: string; needs: string[]; code: Record<string, string> | null }
+interface Result { dir: string; mods: string[]; files: string[]; warnings: string[]; content: string; zip: string; needs: string[]; code: Record<string, string> | null; notice: string | null }
 const and = (l: string[]) => l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0] ?? '';
 export function Export({ close }: Close) {
   const [targets, setTargets] = useState<string[]>([]), [to, setTo] = useState(''), [r, setR] = useState<Result | null>(null), [error, setError] = useState(''), [busy, setBusy] = useState(false), p = S.project!;
@@ -117,7 +117,7 @@ export function Export({ close }: Close) {
   const go = async () => { setBusy(true); setError(''); try { await flush(); setR(await post<Result>(`/api/projects/${p.id}/export`, { target: to || undefined })); } catch (e) { setError((e as Error).message); } setBusy(false); };
   return <Dialog title={r ? 'Your mod is ready' : 'Make mod'} close={close}>{r ? <>
       {r.warnings.length > 0 && <><h4>Check these first</h4><ul>{r.warnings.map(w => <li key={w}>{w}</li>)}</ul></>}
-      <h4>To share it</h4><p>Everything is in one zip. Players unzip it into their Mods folder. They need Stardew Valley 1.6.14 or newer, {and(r.needs)}.</p><a className="button primary" href={`/api/projects/${p.id}/zip`} download={r.zip}>Save {r.zip}</a>
+      <h4>To share it</h4><p>Everything is in one zip. Players unzip it into their Mods folder. They need Stardew Valley 1.6.14 or newer, {and(r.needs)}.</p><a className="button primary" href={`/api/projects/${p.id}/zip`} download={r.zip}>Save {r.zip}</a>{r.notice && <p className="note">Your mod includes a small part of this editor, so its licence is in the zip as "{r.notice}". Leave that file in when you share the mod. The rest of the mod is yours.</p>}
       <h4>To play it here</h4><p>{and(r.mods)} {r.mods.length > 1 ? 'are' : 'is'} in:</p><code>{r.dir}</code>
       <details><summary>See what was made</summary><pre>{r.files.join('\n')}</pre>{r.mods.some(m => m.startsWith('[CP]')) && <><h4>content.json</h4><pre>{r.content}</pre></>}{r.code && <><h4>Blueprints.cs</h4><pre>{r.code['Blueprints.cs']}</pre></>}</details><footer><button className="primary" onClick={close}>Done</button></footer></>
     : <><p>This builds a mod with only your changes in it, ready to play or share.</p><label className="field">Put it in<select value={to} onChange={e => setTo(e.target.value)}><option value="">This project's export folder</option>{targets.map(t => <option key={t} value={t}>The game's "{t.split(/[\\/]/).pop()}" folder</option>)}</select></label>{to && !/[\\/]Mods$/.test(to) && <p className="note">SMAPI normally loads mods only from a folder named "Mods".</p>}{to && <p className="note">Restart the game to load it. Back up your save before testing new areas.</p>}{error && <p className="bad" role="alert">{error}</p>}<footer><button onClick={close}>Cancel</button><button className="primary" disabled={busy} onClick={() => void go()}>{busy ? 'Making…' : 'Make mod'}</button></footer></>}</Dialog>;

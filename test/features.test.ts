@@ -11,6 +11,7 @@ import { MOD } from '../shared/model.ts';
 import { command, isWhole, parseScene, perform, sceneKey, sceneScript, stageAt, words } from '../shared/scenes.ts';
 import { paintTerrain, terrainAt } from '../shared/terrain.ts';
 import { toTmx } from '../shared/tmx.ts';
+import { NOTICE, notice } from '../server/build.ts';
 import { zip } from '../server/zip.ts';
 
 const grass = (w = 20, h = 20): MapDoc => ({ w, h, props: {}, sheets: [{ id: 'o', image: 'Maps/spring_outdoorsTileSheet', first: 1, columns: 25, count: 1975, props: {} }], layers: ['Back', 'Buildings', 'Front'].map(id => ({ id, visible: true, cells: new Array(w * h).fill(id === 'Back' ? 176 : 0), anim: {}, props: {} })) });
@@ -67,4 +68,9 @@ test("all of the game's own cutscenes can be opened and saved unchanged", { skip
 });
 test('the shared zip opens with ordinary tools', () => {
   const dir = mkdtempSync(path.join(os.tmpdir(), 'zip-')); try { writeFileSync(path.join(dir, 'a.zip'), zip({ 'My Mod/[CP] My Mod/é.json': '{"a":1}', 'My Mod/b.bin': new Uint8Array([0, 255, 1]) })); if (process.platform === 'win32') { mkdirSync(path.join(dir, 'out')); execFileSync(path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe'), ['-xf', 'a.zip', '-C', 'out'], { cwd: dir }); } else execFileSync('unzip', ['-q', 'a.zip', '-d', 'out'], { cwd: dir }); assert.deepEqual([...readFileSync(path.join(dir, 'out/My Mod/b.bin'))], [0, 255, 1]); assert.equal(readdirSync(path.join(dir, 'out/My Mod/[CP] My Mod')).length, 1); } finally { rmSync(dir, { recursive: true }); }
+});
+test('a mod with code carries the licence of the part taken from the editor', () => {
+  const own = readFileSync(path.join(import.meta.dirname, '../LICENSE'), 'utf8'), said = notice();
+  assert.ok(said.endsWith(own)); assert.match(said, /covers that part only/); assert.match(NOTICE, /^[\w ]+\.txt$/);
+  assert.match(readFileSync(path.join(import.meta.dirname, '../runtime/Engine.cs'), 'utf8').slice(0, 400), /Copyright \(c\) \d+ .* MIT licence/);
 });
