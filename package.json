@@ -1,0 +1,33 @@
+{
+  "name": "stardew-world-editor",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A visual editor for making Stardew Valley mods",
+  "homepage": "https://patryk-hd.github.io/stardew-world-editor/",
+  "type": "module",
+  "scripts": {
+    "start": "node server/main.ts",
+    "dev": "node server/main.ts --dev",
+    "import": "node scripts/import.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "test:game": "node scripts/try-in-game.mjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "pngjs": "^7.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

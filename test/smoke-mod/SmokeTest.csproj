@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net6.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><CheckEolTargetFramework>false</CheckEolTargetFramework><ProcessorArchitecture>AMD64</ProcessorArchitecture><PlatformTarget>x64</PlatformTarget>
+    <GameDlls Condition="'$(GameDlls)' == ''">$(HOME)/Library/Application Support/Steam/steamapps/common/Stardew Valley/Contents/MacOS</GameDlls></PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(GameDlls)/Stardew Valley.dll" Private="false" /><Reference Include="$(GameDlls)/StardewValley.GameData.dll" Private="false" /><Reference Include="$(GameDlls)/StardewModdingAPI.dll" Private="false" /><Reference Include="$(GameDlls)/MonoGame.Framework.dll" Private="false" /><Reference Include="$(GameDlls)/xTile.dll" Private="false" /><Reference Include="$(GameDlls)/smapi-internal/SMAPI.Toolkit.CoreInterfaces.dll" Private="false" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stardew World Editor</title>
+<meta name="description" content="A free visual editor for making Stardew Valley mods: paint maps, write quests and cutscenes, build new mechanics without code, and play them in the real game.">
+<meta property="og:title" content="Stardew World Editor">
+<meta property="og:description" content="Paint maps, write quests and cutscenes, and play them in the real game. No code needed.">
+<meta property="og:image" content="https://patryk-hd.github.io/stardew-world-editor/img/card.jpg">
+<meta property="og:url" content="https://patryk-hd.github.io/stardew-world-editor/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%2358a83c' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23edbb5c' d='M5 0h6v5h5v6H5z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf4,#14251f);--ink:light-dark(#17301f,#eef5dc);--soft:light-dark(#47604a,#b4c9ad);--sky:light-dark(#9fdcf2,#1c3a5c);--far:light-dark(#8fcf9a,#23524e);--leaf:light-dark(#d9efb8,#1d3a2a);--sand:light-dark(#f7d58b,#5a4420);--berry:#c22f5f;--line:light-dark(#17301f2e,#eef5dc2e)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Nunito",system-ui,sans-serif;font-weight:800;line-height:1.07;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(38px,6.4vw,72px)}h2{font-size:clamp(29px,3.8vw,44px)}h3{font-size:23px}
+p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit;text-underline-offset:3px}
+img,video{display:block;width:100%;height:auto;border-radius:10px;background:#1d1b18}
+.band{padding:clamp(44px,6vw,92px) max(5vw,16px)}.in{max-width:1240px;margin:auto;display:grid;gap:clamp(22px,3vw,40px)}
+.lead{font-size:clamp(18px,1.8vw,21px);color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:9px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.go{background:var(--berry);border-color:var(--berry);color:#fff}.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+header{background:var(--sky);position:relative;overflow:hidden}
+header .in{padding:clamp(22px,3vw,34px) max(5vw,16px) 0;max-width:none;gap:clamp(24px,4.4vw,54px)}
+nav{display:flex;justify-content:space-between;gap:16px;font-weight:700;width:100%;max-width:1240px;margin:auto}nav a{text-decoration:none;padding:6px 0}nav a:hover{text-decoration:underline}nav div{display:flex;gap:22px}
+.say{width:100%;max-width:1240px;margin:auto;display:grid;gap:18px}.say p{font-size:clamp(18px,2vw,23px);max-width:34ch;line-height:1.4}
+#field{display:block;width:100%;height:clamp(300px,46vh,460px);image-rendering:pixelated;cursor:crosshair;touch-action:pan-y;margin-top:-6px}
+#field,.tools{user-select:none;-webkit-user-select:none}.tools{position:absolute;left:0;right:0;bottom:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 12px;pointer-events:none}
+.tools button{pointer-events:auto;font:700 15px system-ui,sans-serif;min-height:44px;padding:0 15px;border:0;border-radius:8px;background:#fffdf4;color:#17301f;box-shadow:0 2px 0 #17301f55;cursor:pointer}.tools button[aria-pressed=true]{background:#17301f;color:#fff}
+.leaf{background:var(--leaf)}.sand{background:var(--sand)}
+.pair{display:grid;grid-template-columns:3fr 2.42fr;gap:16px;align-items:start}figure{margin:0;display:grid;gap:9px}figcaption{font-weight:700}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(20px,4vw,60px);align-items:center;padding-block:clamp(18px,2.6vw,34px)}.row:nth-child(odd){grid-template-columns:minmax(0,8fr) minmax(0,5fr)}.row:nth-child(odd) div{order:2}.row div{display:grid;gap:10px}.row p{color:var(--soft)}
+.also{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px 34px;padding:0;margin:0;list-style:none}.also b{display:block;font-size:19px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,5vw,72px)}.two>div{display:grid;gap:16px;align-content:start}
+dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0}dt,dd{padding:11px 0;margin:0;border-top:1px solid var(--line)}dt{font-weight:700;padding-right:26px}
+ol{margin:0;padding-left:1.3em;display:grid;gap:8px}pre{margin:0;padding:18px 20px;border-radius:10px;background:#17301f;color:#f3f8df;overflow-x:auto;font:15px/1.7 ui-monospace,Menlo,Consolas,monospace}
+footer{background:#17301f;color:#dbe9cf;font-size:15px}footer .in{gap:12px}footer p{max-width:80ch}
+@media(max-width:820px){.pair,.two,.row,.row:nth-child(odd){grid-template-columns:minmax(0,1fr)}.row:nth-child(odd) div{order:0}nav div a:not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <nav aria-label="Main"><a href="#top">Stardew World Editor</a><div><a href="#make">What you can make</a><a href="#start">Get started</a><a href="https://github.com/patryk-hd/stardew-world-editor">GitHub</a></div></nav>
+    <div class="say" id="top"><h1>Build your own corner of the valley</h1><p>A free visual editor for Stardew Valley mods. Paint a place, fill it with people and quests, then walk into it in the real game.</p>
+      <div class="btns"><a class="btn go" href="#start">Get started</a><a class="btn" href="https://github.com/patryk-hd/stardew-world-editor">See it on GitHub</a></div></div>
+  </div>
+  <canvas id="field" role="img" aria-label="A small painting toy: drag across the grass to lay paths, ponds and fences whose edges join up by themselves"></canvas>
+  <div class="tools" role="group" aria-label="Painting toy"><button data-t="1" aria-pressed="true">Path</button><button data-t="2" aria-pressed="false">Pond</button><button data-t="3" aria-pressed="false">Fence</button><button data-t="0" aria-pressed="false">Rub out</button><button data-t="new">Start over</button></div>
+</header>
+<main>
+<section class="band"><div class="in"><h2>Drag, and the edges join up</h2><p class="lead">Try it on the field above, then watch the editor do it with the game's own tiles. Paths blend into grass, ponds get banks, and raised ground grows a rock face.</p>
+  <video src="img/paint.mp4" poster="img/painted.webp" width="1280" height="800" muted loop playsinline controls preload="metadata" aria-label="Recording of the editor: a path, a pond, raised ground and a fence are painted onto an empty meadow"></video></div></section>
+<section class="band leaf"><div class="in"><h2>What you build is what you play</h2><p class="lead">Press Play and the game opens on a throwaway farm with your mod in it. Keep editing, choose Send my changes, and the running game picks them up. Your own saves aren't touched.</p>
+  <div class="pair"><figure><img src="img/world.webp" width="1760" height="1100" alt="The map editor showing a grove with a cottage, a pond with a rowing boat, a fenced field and fruit trees" loading="lazy"><figcaption>In the editor</figcaption></figure><figure><img src="img/game.webp" width="1440" height="900" alt="The same grove in Stardew Valley, with the farmer standing on the path by the bench" loading="lazy"><figcaption>In the game</figcaption></figure></div></div></section>
+<section class="band" id="make"><div class="in"><h2>What you can make</h2><div>
+  <article class="row"><div><h3>Cutscenes with choices</h3><p>Drag people to make them walk, give them lines and feelings, and let the player choose what happens next. Play the scene on its stage as you write it. The game's own scenes open too.</p></div><img src="img/cutscene.webp" width="1760" height="1100" alt="The cutscene editor with two people in the town square and a list of steps" loading="lazy"></article>
+  <article class="row"><div><h3>New mechanics without code</h3><p>Blueprints are cards: when it happens, only if, then what. A glowing pond that grants a wish after dark takes a minute. If the cards run out, there's one for your own C#.</p></div><img src="img/blueprint.webp" width="1760" height="1100" alt="A blueprint called The wishing pond, built from cards" loading="lazy"></article>
+  <article class="row"><div><h3>Festivals</h3><p>Pick a free day, decorate a map, invite guests and tell them where to stand. You can also change the festivals already in the game.</p></div><img src="img/festival.webp" width="1760" height="1100" alt="The festival editor with villagers standing on a decorated map" loading="lazy"></article>
+  <article class="row"><div><h3>Quests and rewards</h3><p>Deliveries, hunts, lost items and more. Start them with a letter, on a date, or when someone likes the player enough.</p></div><img src="img/quests.webp" width="1760" height="1100" alt="The quest editor with a delivery quest that starts with a letter" loading="lazy"></article>
+  <article class="row"><div><h3>Items, crops and prices</h3><p>Change what's in the game or add your own: crops, fish, animals, machines, weapons, furniture, hats, shops and enemies. Draw their pictures in the built-in pixel editor.</p></div><img src="img/items.webp" width="1760" height="1100" alt="The item editor showing the melon and its values" loading="lazy"></article></div>
+  <ul class="also"><li><b>Rooms</b>Paint a floor plan. Walls and doorways follow, with your pick of wallpaper.</li><li><b>People</b>Dialogue, daily routines, gifts and looks.</li><li><b>Translations</b>Eleven languages, with a list of what's left.</li><li><b>One zip to share</b>Players drop it into their Mods folder. Nothing else to build.</li></ul></div></section>
+<section class="band sand"><div class="in two"><div><h2>Plays well with other mods</h2><p>Your mod only writes what you changed, so it sits beside others. The editor can also read the mods you already have, so you can see and edit what they add. It then lists the ones your mod needs.</p><p>If two mods change the same tile or value, the last one loaded wins.</p></div>
+  <div><h3>What it needs</h3><dl><dt>Stardew Valley</dt><dd>1.6.14 or 1.6.15, on a computer</dd><dt>SMAPI</dt><dd>4.4 or newer</dd><dt>Content Patcher</dt><dd>2.9 or newer</dd><dt>To run the editor</dt><dd>Node.js 22.18+ and the .NET SDK</dd></dl><p>Tested in the game on macOS. Windows and Linux are supported in the code but haven't been tried with the game yet.</p></div></div></section>
+<section class="band" id="start"><div class="in two"><div><h2>Get started</h2><ol><li>Install <a href="https://nodejs.org">Node.js</a>, the <a href="https://dotnet.microsoft.com/download">.NET SDK</a>, <a href="https://smapi.io">SMAPI</a> and <a href="https://www.nexusmods.com/stardewvalley/mods/1915">Content Patcher</a>.</li><li>Run these commands.</li><li>Open <b>http://localhost:5190</b>. The first start reads the art and maps from your own copy of the game.</li></ol></div>
+  <div><pre><code>git clone https://github.com/patryk-hd/stardew-world-editor
+cd stardew-world-editor
+npm install
+npm start</code></pre><p>It runs on your own computer, with no account and no tracking.</p><div class="btns"><a class="btn go" href="https://github.com/patryk-hd/stardew-world-editor#readme">Read the guide</a></div></div></div></section>
+</main>
+<footer class="band"><div class="in"><p>A fan project, not affiliated with or endorsed by ConcernedApe. Stardew Valley and the game art shown in the screenshots belong to ConcernedApe. You need your own copy of the game; none of its files are included.</p><p><a href="https://github.com/patryk-hd/stardew-world-editor">Source on GitHub</a></p></div></footer>
+<script>
+{ // The painting toy. Every pixel here is drawn by this script.
+const c=document.getElementById('field'),g=c.getContext('2d'),T=16;let W,H,cols,rows,land,fence,tool=1,down=false,last,off;
+const hash=(x,y)=>{let h=Math.imul(x,374761393)^Math.imul(y,668265263);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296},at=(x,y)=>x>=0&&y>=0&&x<cols&&y<rows?land[y*cols+x]:0,post=(x,y)=>x>=0&&y>=0&&x<cols&&y<rows&&fence[y*cols+x];
+const rgb=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),C=Object.fromEntries(Object.entries({g1:'#5fb340',g2:'#4f9f36',g3:'#79c94f',p1:'#eebd62',p2:'#dfa84b',p3:'#a9742f',w1:'#3f93c4',w2:'#5cb0d8',w3:'#d6f2f7',b1:'#c98d43'}).map(([k,v])=>[k,rgb(v)]));
+const TOP=30;
+function start(){const r=c.getBoundingClientRect(),s=Math.max(2,Math.round(r.height/150));W=c.width=Math.ceil(r.width/s);H=c.height=Math.ceil(r.height/s);cols=Math.ceil(W/T);rows=Math.ceil((H-TOP)/T);land=new Uint8Array(cols*rows);fence=new Uint8Array(cols*rows);off=g.createImageData(W,H);
+ const m=Math.floor(cols*.36),put=(x,y,v)=>{if(x>=0&&y>=0&&x<cols&&y<rows)land[y*cols+x]=v};for(let y=2;y<rows;y++)put(m,y,1);for(let x=m;x<cols;x++)put(x,3,1);for(let y=0;y<3;y++)for(let x=0;x<5;x++)if(!(y===2&&x>3))put(Math.floor(cols*.62)+x,y,2);for(let x=1;x<m-1;x++)fence[4*cols+x]=1;for(let y=4;y<6&&y<rows;y++)if(m>2)fence[y*cols+m-2]=1;draw()}
+function cover(k,px,py){const x=px/T-.5,y=py/T-.5,i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,f=(a,b)=>at(a,b)===k?1:0;return(f(i,j)*(1-u)+f(i+1,j)*u)*(1-v)+(f(i,j+1)*(1-u)+f(i+1,j+1)*u)*v}
+function draw(){const d=off.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const o=(y*W+x)*4,rim=TOP-8+Math.round(4*Math.sin(x/37)+3*Math.sin(x/13+2));if(y<rim){d[o+3]=0;continue}
+ const n=hash(x,y),b=hash(x>>1,y>>1);let q=y<rim+2?C.g3:n<.07?C.g2:n>.95?C.g3:C.g1;const py=y-TOP;
+ if(py>=-8){const jag=(b-.5)*.16,p=cover(1,x,py)+jag,w=cover(2,x,py)+jag*.6;if(p>.44)q=p<.5?C.p3:n<.06?C.p2:C.p1;if(w>.3)q=w<.36?C.p3:w<.47?C.p1:w<.52?C.b1:w<.57?C.w3:(hash(x>>2,y)<.035)?C.w2:C.w1}
+ d[o]=q[0];d[o+1]=q[1];d[o+2]=q[2];d[o+3]=255}
+ g.putImageData(off,0,0);const R=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(x,y,w,h)};
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const X=x*T,Y=y*T+TOP,h=hash(x+9,y+3);if(!at(x,y)&&!post(x,y)&&h<.13){const a=X+3+Math.floor(h*50),f=['#fff','#ffd84d','#f27ea5'][Math.floor(h*1000)%3];R(a,Y+7,1,3,'#357a2b');R(a-1,Y+5,3,1,f);R(a,Y+4,1,3,f)}
+  if(post(x,y)){const rail=(a,b,w,h2)=>{R(a,b,w,h2,'#6d4322');R(a,b,w,1,'#c08a4d')};if(post(x+1,y)){rail(X+8,Y+3,T,3);rail(X+8,Y+8,T,3)}if(post(x,y+1)){R(X+6,Y+8,4,T-2,'#6d4322');R(X+6,Y+8,1,T-2,'#c08a4d')}R(X+5,Y-1,6,14,'#54321a');R(X+6,Y,4,12,'#a87140');R(X+6,Y-1,3,2,'#d9a767')}}
+ const tree=(x,y,r)=>{R(x-2,y-6,5,10,'#6d4322');R(x-2,y-6,2,10,'#94602f');for(const [dx,dy,k,f] of [[0,-r-3,r,'#1f5b2e'],[-1,-r-4,r-2,'#2f8040'],[-3,-r-7,r*.55,'#55ab4a']]){g.fillStyle=f;for(let j=-Math.ceil(k);j<=k;j++){const w=Math.round(Math.sqrt(Math.max(0,k*k-j*j))+hash(j+x,r)*1.6);g.fillRect(Math.round(x+dx-w),Math.round(y+dy+j),w*2,1)}}};
+ for(const [f,r] of [[.045,13],[.13,10],[.5,11],[.93,14]])tree(Math.round(W*f),TOP+4,r)}
+const cell=e=>{const r=c.getBoundingClientRect();return[Math.floor((e.clientX-r.left)*W/r.width/T),Math.floor(((e.clientY-r.top)*H/r.height-TOP)/T)]};
+function lay([x,y]){if(x<0||y<0||x>=cols||y>=rows)return;const i=y*cols+x;if(tool===3)fence[i]=1,land[i]=land[i]===2?0:land[i];else{land[i]=tool;if(tool!==1)fence[i]=0}}
+function to(p){const n=Math.max(1,Math.abs(p[0]-last[0]),Math.abs(p[1]-last[1]));for(let k=0;k<=n;k++)lay([Math.round(last[0]+(p[0]-last[0])*k/n),Math.round(last[1]+(p[1]-last[1])*k/n)]);last=p;draw()}
+c.onpointerdown=e=>{down=true;last=cell(e);if(e.pointerType==='mouse')c.setPointerCapture(e.pointerId);to(last)};c.onpointermove=e=>{if(!down)return;const p=cell(e);if(p[0]!==last[0]||p[1]!==last[1])to(p)};c.onpointerup=c.onpointercancel=()=>{down=false};
+for(const b of document.querySelectorAll('.tools button'))b.onclick=()=>{if(b.dataset.t==='new'){start();return}tool=+b.dataset.t;for(const o of document.querySelectorAll('.tools [aria-pressed]'))o.setAttribute('aria-pressed',o===b)};
+let w0=0;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;start()}});w0=innerWidth;start();
+const v=document.querySelector('video');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(([e])=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()},{threshold:.35}).observe(v);
+}
+</script>
+</body>
+</html>

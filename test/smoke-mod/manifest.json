@@ -1,0 +1,1 @@
+{ "Name": "World Editor Smoke Test", "Author": "Stardew World Editor", "Version": "1.0.0", "Description": "Checks an exported mod inside the real game, then quits without saving.", "UniqueID": "WorldEditor.SmokeTest", "EntryDll": "SmokeTest.dll", "Dependencies": [ { "UniqueID": "Pathoschild.ContentPatcher" } ] }
