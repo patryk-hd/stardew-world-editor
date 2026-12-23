@@ -3,6 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "A visual editor for making Stardew Valley mods",
+  "license": "MIT",
   "homepage": "https://patryk-hd.github.io/stardew-world-editor/",
   "type": "module",
   "scripts": {

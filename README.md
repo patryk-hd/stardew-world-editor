@@ -112,6 +112,8 @@ Open an [issue](https://github.com/patryk-hd/stardew-world-editor/issues) with w
 
 ## Thanks and rights
 
+The editor is free to use, change and share under the [MIT licence](LICENSE). The licence covers the editor's own code, not Stardew Valley or its art.
+
 This is a fan project. It is not affiliated with or endorsed by ConcernedApe. Stardew Valley and the game art shown in the pictures belong to ConcernedApe. None of the game's files are in this repository; you need your own copy.
 
 Mods made here run on [SMAPI](https://smapi.io) and [Content Patcher](https://www.nexusmods.com/stardewvalley/mods/1915), both by Pathoschild.
